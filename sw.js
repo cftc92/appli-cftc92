@@ -1,7 +1,7 @@
 // Service worker de l'appli CFTC 92
 // IMPORTANT : à chaque modification de l'appli, changer le numéro de VERSION
 // pour que les téléphones récupèrent la nouvelle version.
-const VERSION = "cftc92-v2";
+const VERSION = "cftc92-v3";
 
 const FICHIERS = [
   "./",
@@ -10,6 +10,8 @@ const FICHIERS = [
   "./textes.js",
   "./contenus.js",
   "./icones/qr-appli.png",
+  "./logo-ud92.png",
+  "./logo-ud92-couleur.png",
   "./manifest.webmanifest",
   "./icones/icone-192.png",
   "./icones/icone-512.png",
