@@ -786,6 +786,60 @@ $("#carte-installer").addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => { $("#carte-installer").classList.remove("visible"); toast(t("t_installee")); confettis(50); });
 
 
+
+/* ---------------------------------------------------------------- Kit du stagiaire */
+const KIT_JOURNEE = [["9h00","kit_j1"],["9h30","kit_j2"],["10h45","kit_j3",1],["11h00","kit_j5"],["12h00","kit_j4",1],["13h30","kit_j5"],["15h00","kit_j6",1],["15h15","kit_j5"],["17h00","kit_j7"]];
+function ouvrirKit() {
+  let coches = stock.lire("kit", []);
+  const prochaine = formations[0];
+  const items = [["c1"],["c2","courrier"],["c3"],["c4","plan"]];
+  const maintenant = () => { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); let k = -1; KIT_JOURNEE.forEach(([h], i) => { const [hh, mm] = h.split("h").map(Number); if (m >= hh * 60 + mm) k = i; }); return m < 17 * 60 + 30 ? k : -1; };
+  const enFormation = formations.some((f) => auj >= f.d && auj <= f.df), now = enFormation ? maintenant() : -1;
+  ouvrirPanneau(t("kit_titre"), `<div class="lect-tete"><div class="ic g-jaune">${ic("sac")}</div><small>${t("kit_hors_ligne")}</small><h1 class="mots" data-txt="${echap(t("kit_titre"))}"></h1><p class="chapo">${t("kit_chapo")}</p></div>
+    <div class="lect-corps">
+      ${prochaine ? `<a class="lettre-carte tap rv" href="#formations" id="kit-prochaine" style="margin-top:14px"><div class="ic g-bleu">${ic("cal")}</div><div><small>${t("kit_prochaine")} · ${echap(dansTxt(prochaine.d))}</small><h3 lang="fr">${echap(prochaine.titre)}</h3><p>${echap(plage(prochaine))} ${prochaine.d.getFullYear()}</p></div></a>` : ""}
+      <h2 class="rv">${t("kit_avant")}</h2>
+      <div class="check rv" id="kit-check">
+        <div class="barre"><i></i></div><span class="compte-c"></span>
+        ${items.map(([k, extra]) => `<label><input type="checkbox" data-c="${k}" ${coches.includes(k) ? "checked" : ""}><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>${t("kit_" + k)}</span>${extra === "courrier" ? `<a class="mini-lien" href="#" data-kit-courrier>${t("kit_c2b")}</a>` : ""}</label>`).join("")}
+        <div id="kit-pret"></div>
+      </div>
+      <h2 class="rv">${t("kit_journee")}</h2>
+      <div class="horaire">${KIT_JOURNEE.map(([h, k, p], i) => `<div class="h-pas rv${p ? " pause" : ""}${i === now ? " now" : ""}"><b class="ltr">${h}</b><span>${t(k)}</span>${i === now ? `<em>${t("kit_maintenant")}</em>` : ""}</div>`).join("")}</div>
+      <h2 class="rv" id="kit-plan">${t("kit_venir")}</h2>
+      <div class="kit-adr rv">
+        <h3 class="ltr">61 Jardin Boieldieu, 92800 Puteaux</h3>
+        <p>${t("acces")}</p>
+        <div class="lignes"><span><i style="background:#E3051B">A</i>RER A</span><span><i style="background:#FFCD00;color:#14213D">1</i>Métro 1</span><span><i style="background:#C04191">T2</i>Tram</span><span><i style="background:#7B8AB0">L·U</i>Transilien</span></div>
+        <div class="kit-note">${ic("horloge")}<span>${t("kit_parvis")}</span></div>
+        <div class="kit-note">${ic("info")}<span>${t("voiture")} ${t("kit_parking")}</span></div>
+        <a class="btn btn-p tap brille" style="margin-top:14px" href="${$("#btn-itin").href}" target="_blank" rel="noopener">${ic("pin")}${t("itineraire")}</a>
+      </div>
+      <h2 class="rv">${t("kit_contacts")}</h2>
+      <div class="liste rv">
+        <a class="ligne tap" href="tel:+33981420277"><div class="ic g-bleu">${ic("tel")}</div><div><b>${t("secretariat")}</b><small class="ltr">09 81 42 02 77 · contact@cftc92.fr</small></div></a>
+        <a class="ligne tap" href="tel:+33619102235"><div class="ic g-jaune">${ic("tel")}</div><div><b>Karine Cotaya</b><small>${t("coord_form")} · <span class="ltr">06 19 10 22 35</span></small></div></a>
+        <a class="ligne tap" href="mailto:cftckarinecotaya@outlook.fr"><div class="ic g-vert">${ic("mail")}</div><div><b>${t("ecrire")}</b><small class="ltr">cftckarinecotaya@outlook.fr</small></div></a>
+      </div>
+    </div>`);
+  const maj = (fete) => {
+    const n = coches.length;
+    $("#kit-check .barre i").style.width = n / items.length * 100 + "%";
+    $("#kit-check .compte-c").textContent = t("kit_progres", { n, t: items.length });
+    $("#kit-pret").innerHTML = n === items.length ? `<div class="pret">${t("kit_pret")}</div>` : "";
+    if (fete && n === items.length) { confettis(70); vibre([10, 50, 10, 50, 30]); }
+  };
+  setTimeout(() => maj(false), 300);
+  $$("#kit-check input").forEach((c) => c.addEventListener("change", () => {
+    vibre(); coches = coches.filter((x) => x !== c.dataset.c); if (c.checked) coches.push(c.dataset.c);
+    stock.ecrire("kit", coches); maj(c.checked);
+  }));
+  $("[data-kit-courrier]").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation();
+    const f = formations[0]; ouvrirCourrier("form_prive", f ? { debut: iso(f.d), fin: iso(f.df), nbjours: String(nbJ(f)), orga: LIEU_FORMATION } : {}); });
+  const p = $("#kit-prochaine"); if (p) p.addEventListener("click", () => fermerPanneau(true));
+}
+$$("[data-kit]").forEach((b) => b.addEventListener("click", ouvrirKit));
+
 /* ---------------------------------------------------------------- Escape game */
 function ouvrirJeu() {
   vibre(12);
