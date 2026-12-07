@@ -1,0 +1,62 @@
+APPLI CFTC 92 : MODE D'EMPLOI
+==============================
+
+CONTENU DU DOSSIER
+- index.html ............ la structure et le design de l'appli
+- app.js ................ le fonctionnement (rien à modifier)
+- textes.js ............. tous les textes de l'appli en français, anglais, arabe et espagnol
+- contenus.js ........... les fiches « Mes droits » et le quiz, en 4 langues
+- manifest.webmanifest .. nom, couleurs et icônes de l'appli sur le téléphone
+- sw.js ................. permet à l'appli de s'ouvrir même sans connexion
+- icones/ ............... icônes de l'écran d'accueil et QR code de l'appli
+
+Gardez tous ces fichiers dans le même dossier, sans les renommer.
+
+
+1. METTRE L'APPLI EN LIGNE (GitHub Pages, gratuit)
+--------------------------------------------------
+Dépôt : github.com/cftc92/appli-cftc92
+1. Glissez TOUT le contenu du dossier dans la page d'envoi du dépôt, puis « Valider les modifications ».
+2. Settings > Pages > Branch : « main » et « / (root) » > Save.
+3. Adresse de l'appli : https://cftc92.github.io/appli-cftc92/
+   (le QR code du dossier icones pointe vers cette adresse)
+
+
+2. CE QUI SE MET À JOUR TOUT SEUL
+---------------------------------
+- LES FORMATIONS : l'appli lit la page « Nos formations » de cftc92.org.
+  Quand les dates changent sur le site, l'appli suit, sans rien toucher.
+  À garder : la mise en page actuelle de cette page (les blocs de session avec la date,
+  le niveau, le titre et le bouton d'inscription). Changer les dates, en ajouter ou en
+  retirer ne pose aucun problème. Si la page est refaite entièrement, l'appli affichera
+  les dernières dates connues et un lien vers le site.
+- LES ACTUS : les articles publiés sur cftc92.org apparaissent dans l'onglet Actus.
+- Les comptes à rebours, les rappels et les formations passées : automatiques.
+
+
+3. CE QUI PEUT DEMANDER UNE RELECTURE (rarement)
+------------------------------------------------
+- LES FICHES « MES DROITS » (contenus.js) : informations générales du Code du travail.
+  À faire relire par le service juridique avant la diffusion, puis seulement si la loi change.
+  Les traductions des fiches gagneraient à être relues par une personne qui parle la langue.
+- LES COURRIERS : ils reprennent les 5 modèles de la page « Courriers types » du site.
+  Si un modèle change sur le site, prévenez la personne qui gère l'appli.
+- LES SYNDICATS (app.js, « const SYNDICATS ») : seulement si un téléphone ou un site change.
+
+Après toute modification d'un fichier : ouvrir sw.js et changer la version
+(cftc92-v2 devient cftc92-v3…) pour que les téléphones reçoivent la mise à jour.
+
+
+4. LOGO
+-------
+Déposez le logo officiel de l'Union Départementale en version blanche, au format PNG,
+nommé « logo-ud92.png », à côté de index.html : il s'affiche en haut de l'accueil.
+
+
+5. FAIRE CONNAÎTRE L'APPLI
+--------------------------
+- Le QR code est dans icones/qr-appli.png : affiches, kit du stagiaire, newsletter, signature e-mail.
+- Le premier matin de chaque formation : projeter le QR code (les stagiaires retrouvent leurs
+  rappels et le courrier pour l'employeur).
+- Dans l'appli, le bouton « Faites connaître l'appli » affiche ce QR code en plein écran.
+Avant diffusion : validation par l'équipe.

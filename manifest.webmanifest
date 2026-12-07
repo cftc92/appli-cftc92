@@ -1,0 +1,17 @@
+{
+  "name": "CFTC Hauts-de-Seine",
+  "short_name": "CFTC 92",
+  "description": "L'appli de l'Union Départementale CFTC des Hauts-de-Seine : actus, agenda, rendez-vous juridique, trouver son syndicat, contacts.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F3F93",
+  "theme_color": "#0F3F93",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
