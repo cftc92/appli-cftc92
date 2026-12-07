@@ -785,6 +785,24 @@ $("#carte-installer").addEventListener("click", async () => {
 });
 window.addEventListener("appinstalled", () => { $("#carte-installer").classList.remove("visible"); toast(t("t_installee")); confettis(50); });
 
+
+/* ---------------------------------------------------------------- Escape game */
+function ouvrirJeu() {
+  vibre(12);
+  const j = $("#jeu");
+  if (!$("iframe", j)) { const f = document.createElement("iframe"); f.src = "escape-game.html"; f.title = "La Maison syndicale"; f.allow = "fullscreen; autoplay"; f.setAttribute("allowfullscreen", ""); j.insertBefore(f, $("#jeu-quitter")); }
+  j.classList.add("on"); document.body.style.overflow = "hidden";
+  if (langue !== "fr") toast(t("jeu_fr"));
+  try { history.pushState({ jeu: 1 }, "", location.hash || "#accueil"); } catch (e) {}
+}
+function fermerJeu(sansRetour) {
+  $("#jeu").classList.remove("on"); document.body.style.overflow = "";
+  if (!sansRetour && history.state && history.state.jeu) history.back();
+}
+$$("[data-jeu]").forEach((b) => b.addEventListener("click", ouvrirJeu));
+$("#jeu-quitter").addEventListener("click", () => { vibre(); fermerJeu(); });
+window.addEventListener("popstate", () => { if ($("#jeu").classList.contains("on")) fermerJeu(true); });
+
 /* ---------------------------------------------------------------- Démarrage */
 function toutRendre() {
   rendreThemes(); rendreFiltres(); rendreFormationsTout(); rendrePucesDroits(); rendreDroits(); rendreCourriers(); rendreQuiz();

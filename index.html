@@ -572,6 +572,24 @@ nav button.on svg{animation:saut .55s var(--ressort)}
 .source-form i{width:8px;height:8px;border-radius:50%;background:var(--vert);flex:none}
 .source-form.cache i{background:var(--jaune)}
 .ressource-liste{display:grid;gap:10px;margin-top:16px}
+
+/* Escape game */
+.carte-escape{display:flex;align-items:center;gap:16px;margin-top:12px;border-radius:28px;padding:20px;color:#F5E9D3;text-align:start;width:100%;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(251,187,29,.28),transparent 45%),linear-gradient(150deg,#3A2A1C,#1E1610)}
+.carte-escape::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px);pointer-events:none}
+.carte-escape .porte{width:66px;height:80px;flex:none;border-radius:33px 33px 8px 8px;background:linear-gradient(180deg,#8A5A2B,#5B3A1A);box-shadow:inset 0 0 0 3px rgba(251,187,29,.45),0 10px 24px -8px rgba(0,0,0,.6);position:relative;display:grid;place-items:center}
+.carte-escape .porte::after{content:"";position:absolute;right:12px;top:44px;width:7px;height:7px;border-radius:50%;background:var(--jaune);box-shadow:0 0 10px var(--jaune);animation:bip 2s infinite}
+.carte-escape .porte svg{width:28px;height:28px;color:#F5E9D3;opacity:.9}
+.carte-escape small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--jaune)}
+.carte-escape b{display:block;font-family:"EB Garamond",Georgia,serif;font-size:23px;font-weight:700;line-height:1.1;margin:3px 0 4px;color:#fff}
+.carte-escape span{display:block;font-size:13px;line-height:1.4;opacity:.85}
+.carte-escape .entrer{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;background:var(--jaune);color:#2A1D10;padding:7px 13px;border-radius:99px}
+.carte-escape .entrer svg{width:15px;height:15px}
+#jeu{position:fixed;inset:0;z-index:90;background:#120d08;transform:translateY(100%);transition:transform .55s var(--ease)}
+#jeu.on{transform:none}
+#jeu iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#jeu-quitter{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#jeu-quitter svg{width:16px;height:16px}
+#jeu .chargement{position:absolute;inset:0;display:grid;place-items:center;color:#F5E9D3;font-size:14px;font-weight:600}
 </style>
 </head>
 <body class="sur-hero">
@@ -627,6 +645,7 @@ nav button.on svg{animation:saut .55s var(--ressort)}
   <symbol id="i-vote" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M9 10V4h6v6M8 15h8"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-lien" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-porte" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M3 21h18"/><path d="M14 12h.01"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></symbol>
   <symbol id="i-copie" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
@@ -691,6 +710,9 @@ nav button.on svg{animation:saut .55s var(--ressort)}
     <button class="carte-jeu cj-partage tap rv" id="carte-partage"><div class="blob b1"></div><div class="blob b4"></div><div class="gros">📲</div><b data-t="partage_carte_t"></b><span data-t="partage_carte_s"></span><span class="pastille" data-t="partager"></span></button>
   </div>
 
+
+  <button class="carte-escape tap rv" data-jeu><div class="porte"><svg class="i"><use href="#i-cle"/></svg></div><div><small data-t="jeu_info"></small><b data-t="jeu_t"></b><span data-t="jeu_s"></span><span class="entrer"><span data-t="jeu_btn"></span><svg class="i flip"><use href="#i-fl"/></svg></span></div></button>
+
   <div class="grille">
     <a class="tuile tap rv" href="#droits"><div class="ic g-violet"><svg class="i"><use href="#i-livre"/></svg></div><div><b data-t="tuile_droits"></b><span data-t="tuile_droits_s"></span></div></a>
     <a class="tuile tap rv" href="#syndicat"><div class="ic g-vert"><svg class="i"><use href="#i-gens"/></svg></div><div><b data-t="tuile_syndicat"></b><span data-t="tuile_syndicat_s"></span></div></a>
@@ -725,6 +747,7 @@ nav button.on svg{animation:saut .55s var(--ressort)}
     </div>
     <div class="liste rv" style="margin-top:12px">
       <a class="ligne tap" href="https://cftc92.org/index.php/kit-du-stagiaire/" target="_blank" rel="noopener"><div class="ic g-jaune"><svg class="i"><use href="#i-sac"/></svg></div><div><b data-t="kit_t"></b><small data-t="kit_s"></small></div><span class="fl"><svg class="i flip"><use href="#i-chev"/></svg></span></a>
+      <button class="ligne tap" data-jeu style="width:100%;text-align:start"><div class="ic" style="background:linear-gradient(140deg,#8A5A2B,#3A2A1C)"><svg class="i"><use href="#i-cle"/></svg></div><div><b data-t="jeu_t"></b><small data-t="jeu_ligne"></small></div><span class="fl"><svg class="i flip"><use href="#i-chev"/></svg></span></button>
       <a class="ligne tap" href="https://www.cftc-idf.fr/nos-formations/" target="_blank" rel="noopener"><div class="ic g-bleu"><svg class="i"><use href="#i-ecole"/></svg></div><div><b data-t="autres_t"></b><small data-t="autres_s"></small></div><span class="fl"><svg class="i flip"><use href="#i-chev"/></svg></span></a>
     </div>
   </div>
@@ -876,6 +899,7 @@ nav button.on svg{animation:saut .55s var(--ressort)}
   <div id="lect-contenu"></div>
 </div>
 
+<div id="jeu" role="dialog"><div class="chargement">…</div><button id="jeu-quitter" class="tap"><svg class="i"><use href="#i-x"/></svg><span data-t="quitter"></span></button></div>
 <div class="voile" id="voile"></div>
 <div class="feuille" id="feuille" role="dialog"><div class="poignee"></div><div id="feuille-contenu"></div></div>
 <div class="toast" id="toast"></div>

@@ -7,6 +7,7 @@ window.TEXTES = {
 /* ----------------------------- FRANÇAIS ----------------------------- */
 fr: {
   langue: "Français",
+  jeu_t: "La Maison syndicale", jeu_s: "L'escape game sur l'histoire de la CFTC. Retrouvez les archives dispersées et devenez Gardien de la mémoire CFTC.", jeu_info: "En équipe · 20 min · Jeu en 3D", jeu_btn: "Entrer", jeu_fr: "", quitter: "Quitter le jeu", jeu_ligne: "Escape game sur l'histoire de la CFTC",
   ud: "Union Départementale des Hauts-de-Seine",
   nav_accueil: "Accueil", nav_formations: "Formations", nav_droits: "Mes droits", nav_juridique: "Juridique", nav_syndicat: "Syndicat",
   titre_contact: "Nous trouver",
@@ -133,6 +134,7 @@ fr: {
 /* ------------------------------ ENGLISH ----------------------------- */
 en: {
   langue: "English",
+  jeu_t: "La Maison syndicale", jeu_s: "The escape game on the history of the CFTC. Find the scattered archives and become a Guardian of the CFTC memory.", jeu_info: "Team game · 20 min · 3D", jeu_btn: "Enter", jeu_fr: "Game in French", quitter: "Leave the game", jeu_ligne: "Escape game on the history of the CFTC",
   ud: "Hauts-de-Seine Departmental Union",
   nav_accueil: "Home", nav_formations: "Training", nav_droits: "My rights", nav_juridique: "Legal help", nav_syndicat: "Union",
   titre_contact: "Find us",
@@ -250,6 +252,7 @@ en: {
 /* ------------------------------- ARABE ------------------------------ */
 ar: {
   langue: "العربية",
+  jeu_t: "La Maison syndicale", jeu_s: "لعبة الهروب حول تاريخ CFTC. اعثر على الأرشيف المبعثر وكن حارس ذاكرة CFTC.", jeu_info: "لعبة جماعية · 20 دقيقة · ثلاثية الأبعاد", jeu_btn: "ادخل", jeu_fr: "اللعبة بالفرنسية", quitter: "مغادرة اللعبة", jeu_ligne: "لعبة هروب حول تاريخ CFTC",
   ud: "الاتحاد الإقليمي لمقاطعة أو-دو-سين",
   nav_accueil: "الرئيسية", nav_formations: "التكوين", nav_droits: "حقوقي", nav_juridique: "قانوني", nav_syndicat: "النقابة",
   titre_contact: "موقعنا",
@@ -367,6 +370,7 @@ ar: {
 /* ------------------------------ ESPAÑOL ----------------------------- */
 es: {
   langue: "Español",
+  jeu_t: "La Maison syndicale", jeu_s: "El escape game sobre la historia de la CFTC. Encuentra los archivos dispersos y conviértete en Guardián de la memoria CFTC.", jeu_info: "En equipo · 20 min · Juego en 3D", jeu_btn: "Entrar", jeu_fr: "Juego en francés", quitter: "Salir del juego", jeu_ligne: "Escape game sobre la historia de la CFTC",
   ud: "Unión Departamental de Hauts-de-Seine",
   nav_accueil: "Inicio", nav_formations: "Formación", nav_droits: "Mis derechos", nav_juridique: "Jurídico", nav_syndicat: "Sindicato",
   titre_contact: "Dónde estamos",
