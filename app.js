@@ -139,7 +139,8 @@ function observer(r) { $$(".rv", r).forEach((el) => { if (el.classList.contains(
 function relancer(r) { $$(".rv", r).forEach((el) => { el.classList.remove("vu"); if (obs) { obs.unobserve(el); obs.observe(el); } else el.classList.add("vu"); }); }
 function decouper(el) {
   const mots = (el.dataset.txt || el.textContent).trim().split(/\s+/);
-  el.innerHTML = mots.map((m, k) => `<span class="m${el.id === "hero-titre" && k >= 2 ? " d" : ""}" style="--k:${k}">${echap(m)}</span>`).join(" ");
+  let p = mots.findIndex((m) => /[.!?]$/.test(m)); p = p >= 0 && p < mots.length - 1 ? p + 1 : 2;
+  el.innerHTML = mots.map((m, k) => `<span class="m${el.id === "hero-titre" && k >= p ? " d" : ""}" style="--k:${k}">${echap(m)}</span>`).join(" ");
 }
 function compter(r) {
   const els = $$("[data-compte]", r); if (r.matches && r.matches("[data-compte]")) els.push(r);
