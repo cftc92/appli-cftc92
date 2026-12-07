@@ -788,55 +788,100 @@ window.addEventListener("appinstalled", () => { $("#carte-installer").classList.
 
 
 /* ---------------------------------------------------------------- Kit du stagiaire */
-const KIT_JOURNEE = [["9h00","kit_j1"],["9h30","kit_j2"],["10h45","kit_j3",1],["11h00","kit_j5"],["12h00","kit_j4",1],["13h30","kit_j5"],["15h00","kit_j6",1],["15h15","kit_j5"],["17h00","kit_j7"]];
-function ouvrirKit() {
-  let coches = stock.lire("kit", []);
-  const prochaine = formations[0];
-  const items = [["c1"],["c2","courrier"],["c3"],["c4","plan"]];
-  const maintenant = () => { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); let k = -1; KIT_JOURNEE.forEach(([h], i) => { const [hh, mm] = h.split("h").map(Number); if (m >= hh * 60 + mm) k = i; }); return m < 17 * 60 + 30 ? k : -1; };
-  const enFormation = formations.some((f) => auj >= f.d && auj <= f.df), now = enFormation ? maintenant() : -1;
-  ouvrirPanneau(t("kit_titre"), `<div class="lect-tete"><div class="ic g-jaune">${ic("sac")}</div><small>${t("kit_hors_ligne")}</small><h1 class="mots" data-txt="${echap(t("kit_titre"))}"></h1><p class="chapo">${t("kit_chapo")}</p></div>
-    <div class="lect-corps">
-      ${prochaine ? `<a class="lettre-carte tap rv" href="#formations" id="kit-prochaine" style="margin-top:14px"><div class="ic g-bleu">${ic("cal")}</div><div><small>${t("kit_prochaine")} · ${echap(dansTxt(prochaine.d))}</small><h3 lang="fr">${echap(prochaine.titre)}</h3><p>${echap(plage(prochaine))} ${prochaine.d.getFullYear()}</p></div></a>` : ""}
-      <h2 class="rv">${t("kit_avant")}</h2>
-      <div class="check rv" id="kit-check">
+const KIT_ONGLETS = [["kf1","#20B29E"],["kf2","#2669B2"],["kf3","#E9A800"],["kf4","#EA4F70"],["kf5","#4F58A8"]];
+const KIT_JOURNEE = [["9h00","kit_j1",null,"#20B29E"],["9h30","kit_j2",null,"#2669B2"],["10h45","kit_j3","11h00","#2669B2"],["12h00","kit_j4","13h30","#E9A800"],["15h00","kit_j6","15h15","#2669B2"],["17h00","kit_j7",null,"#EA4F70"]];
+let kitOnglet = 0;
+function kitMaintenant() {
+  if (!formations.some((f) => auj >= f.d && auj <= f.df)) return -1;
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); if (m > 17 * 60 + 30) return -1;
+  let k = -1; KIT_JOURNEE.forEach(([h], i) => { const [hh, mm] = h.split("h").map(Number); if (m >= hh * 60 + mm) k = i; }); return k;
+}
+function ficheKit(n) {
+  const prochaine = formations[0], coches = stock.lire("kit", []);
+  if (n === 0) {
+    const items = [["c1"],["c2","courrier"],["c3"],["c4","plan"]];
+    return `<div class="badge-zone"><div class="cordon"></div><div class="badge-carte"><div class="badge-haut"></div><div class="badge-logo"><img src="logo-ud92-couleur.png" alt=""></div>
+        <span class="badge-role">${t("badge")}</span>
+        <div class="badge-champ"><label>${t("badge_nom")}</label><input id="badge-nom" placeholder="${echap(t("badge_ph"))}" value="${echap(stock.lire("badge-nom", ""))}"></div>
+        <div class="badge-champ"><label>${t("badge_form")}</label><p lang="fr">${prochaine ? echap(prochaine.titre) : ""}</p></div>
+        <div class="badge-lieu">Puteaux · La Défense</div></div></div>
+      <p class="kp-texte">${t("kit_bienv_s")}</p>
+      <div class="check" id="kit-check" style="margin-top:14px"><h4 style="font-family:var(--titre);font-size:16px;margin-top:8px">${t("kit_avant2")}</h4>
         <div class="barre"><i></i></div><span class="compte-c"></span>
-        ${items.map(([k, extra]) => `<label><input type="checkbox" data-c="${k}" ${coches.includes(k) ? "checked" : ""}><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>${t("kit_" + k)}</span>${extra === "courrier" ? `<a class="mini-lien" href="#" data-kit-courrier>${t("kit_c2b")}</a>` : ""}</label>`).join("")}
-        <div id="kit-pret"></div>
+        ${items.map(([k, extra]) => `<label><input type="checkbox" data-c="${k}" ${coches.includes(k) ? "checked" : ""}><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>${t("kit_" + k)}</span>${extra === "courrier" ? `<a class="mini-lien" href="#" data-kit-courrier>${t("kit_c2b")}</a>` : extra === "plan" ? `<a class="mini-lien" href="#" data-kit-onglet="3">${t("kf4")}</a>` : ""}</label>`).join("")}
+        <div id="kit-pret"></div></div>`;
+  }
+  if (n === 1) {
+    return `<div class="kp-sessions">${formations.map((f) => { const c = coul(f.niveau); return `<a href="${echap(f.lien)}" target="_blank" rel="noopener" class="tap"><span class="m" style="background:${c[1]}">${f.d.getDate()}–${f.df.getDate()}<br>${echap(moisCourt(f.d))}</span><div><b lang="fr">${echap(f.titre)}</b><small>${echap(nivTxt(f.niveau))} · ${t("n_jours", { n: nbJ(f) })} · ${echap(dansTxt(f.d))}</small></div></a>`; }).join("") || `<p class="kp-texte">${t("aucune_form")}</p>`}</div>
+      <a class="btn btn-p tap" href="#formations" id="kit-vers-form" style="margin-top:16px">${t("kit_cal_lien")} ${ic("fl", 1)}</a>`;
+  }
+  if (n === 2) {
+    const now = kitMaintenant();
+    return `<div class="billet"><div class="billet-haut">
+        <div class="billet-heures"><div><small>${t("kit_accueil")}</small><b>9h00</b></div><div class="billet-trajet"><span>✈</span></div><div style="text-align:end"><small>${t("kit_fin")}</small><b>17h00</b></div></div>
+        <ul class="billet-liste">${KIT_JOURNEE.map(([h, k, jusqua, c], i) => `<li class="${i === now ? "now" : ""}"><time style="--hc:${c}" class="ltr">${h}</time><div><strong>${t(k)}</strong>${k === "kit_j1" ? "" : jusqua ? `<span class="ltr">→ ${jusqua}</span>` : ""}</div>${i === now ? `<em>${t("kit_maintenant")}</em>` : ""}</li>`).join("")}</ul>
       </div>
-      <h2 class="rv">${t("kit_journee")}</h2>
-      <div class="horaire">${KIT_JOURNEE.map(([h, k, p], i) => `<div class="h-pas rv${p ? " pause" : ""}${i === now ? " now" : ""}"><b class="ltr">${h}</b><span>${t(k)}</span>${i === now ? `<em>${t("kit_maintenant")}</em>` : ""}</div>`).join("")}</div>
-      <h2 class="rv" id="kit-plan">${t("kit_venir")}</h2>
-      <div class="kit-adr rv">
-        <h3 class="ltr">61 Jardin Boieldieu, 92800 Puteaux</h3>
-        <p>${t("acces")}</p>
-        <div class="lignes"><span><i style="background:#E3051B">A</i>RER A</span><span><i style="background:#FFCD00;color:#14213D">1</i>Métro 1</span><span><i style="background:#C04191">T2</i>Tram</span><span><i style="background:#7B8AB0">L·U</i>Transilien</span></div>
-        <div class="kit-note">${ic("horloge")}<span>${t("kit_parvis")}</span></div>
-        <div class="kit-note">${ic("info")}<span>${t("voiture")} ${t("kit_parking")}</span></div>
-        <a class="btn btn-p tap brille" style="margin-top:14px" href="${$("#btn-itin").href}" target="_blank" rel="noopener">${ic("pin")}${t("itineraire")}</a>
-      </div>
-      <h2 class="rv">${t("kit_contacts")}</h2>
-      <div class="liste rv">
-        <a class="ligne tap" href="tel:+33981420277"><div class="ic g-bleu">${ic("tel")}</div><div><b>${t("secretariat")}</b><small class="ltr">09 81 42 02 77 · contact@cftc92.fr</small></div></a>
-        <a class="ligne tap" href="tel:+33619102235"><div class="ic g-jaune">${ic("tel")}</div><div><b>Karine Cotaya</b><small>${t("coord_form")} · <span class="ltr">06 19 10 22 35</span></small></div></a>
-        <a class="ligne tap" href="mailto:cftckarinecotaya@outlook.fr"><div class="ic g-vert">${ic("mail")}</div><div><b>${t("ecrire")}</b><small class="ltr">cftckarinecotaya@outlook.fr</small></div></a>
-      </div>
-    </div>`);
+      <div class="billet-coupe"><i></i><i></i></div>
+      <div class="billet-talon"><div class="large"><small>${t("kit_dest")}</small><b>Union Départementale CFTC 92</b></div>
+        <div><small>${t("kit_adresse")}</small><b class="ltr">61 Jardin Boieldieu<br>92800 Puteaux</b></div><div><small>${t("kit_quartier")}</small><b>La Défense</b></div>
+        <div class="code-barre"></div></div></div>`;
+  }
+  if (n === 3) {
+    const itin = $("#btn-itin").href;
+    return `<a class="plan-cadre" href="${itin}" target="_blank" rel="noopener"><img src="plan-acces.jpg" alt="Plan du quartier de La Défense" loading="lazy"></a>
+      <div class="plan-legende"><span>📍 Résidence Boieldieu</span><span>${t("kit_plan_clic")} →</span></div>
+      <div class="kp-bloc"><h4>🚆 ${t("kit_transports")}</h4><div class="lignes" style="margin:0"><span><i style="background:#E3051B">A</i>RER A</span><span><i style="background:#FFCD00;color:#14213D">1</i>Métro 1</span><span><i style="background:#C04191">T2</i>Tram</span><span><i style="background:#7B8AB0">L·U</i>Transilien</span></div></div>
+      <div class="kp-bloc"><h4>🚗 ${t("kit_voiture")}</h4><div class="kp-p"><i>P</i>Parking CNIT</div><div class="kp-p"><i>P</i>Parking Les Quatre Temps</div><div class="kp-p"><i>P</i>Parking Villon</div></div>
+      <div class="post-it"><p>${t("kit_parvis")}</p><p>${t("kit_parking")}</p></div>`;
+  }
+  return `<p class="kp-texte" style="margin-top:0">${t("kit_contact_s")}</p>
+    <div class="liste">
+      <a class="ligne tap" href="tel:+33981420277"><div class="ic g-bleu">${ic("tel")}</div><div><b>${t("secretariat")}</b><small class="ltr">09 81 42 02 77</small></div></a>
+      <a class="ligne tap" href="mailto:contact@cftc92.fr"><div class="ic g-vert">${ic("mail")}</div><div><b>${t("ecrire")}</b><small class="ltr">contact@cftc92.fr</small></div></a>
+      <a class="ligne tap" href="tel:+33619102235"><div class="ic g-jaune">${ic("tel")}</div><div><b>Karine Cotaya</b><small>${t("coord_form")} · <span class="ltr">06 19 10 22 35</span></small></div></a>
+      <a class="ligne tap" href="mailto:cftckarinecotaya@outlook.fr"><div class="ic g-rose">${ic("mail")}</div><div><b>Karine Cotaya</b><small class="ltr">cftckarinecotaya@outlook.fr</small></div></a>
+    </div>`;
+}
+function afficherFicheKit(n) {
+  kitOnglet = n;
+  const [k, c] = KIT_ONGLETS[n], z = $("#kp-zone");
+  $$("#kp-onglets button").forEach((b, i) => b.classList.toggle("on", i === n));
+  const b = $(`#kp-onglets button[data-n="${n}"]`); if (b) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  z.innerHTML = `<div class="kp-fiche" style="--tc:${c}"><small>${t("kit_fiche", { n: n + 1 })}</small><h3>${n === 0 ? t("kit_bienv_t") : n === 1 ? t("kit_cal_t") : n === 2 ? t("kit_billet") : n === 3 ? t("kit_plan_t") : t("kit_contact_t")}</h3>${ficheKit(n)}</div>`;
+  if (n === 0) brancherCheck();
+  $$("#kp-zone [data-kit-onglet]").forEach((x) => x.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); vibre(); afficherFicheKit(+x.dataset.kitOnglet); }));
+  const v = $("#kit-vers-form"); if (v) v.addEventListener("click", () => fermerPanneau(true));
+}
+function brancherCheck() {
+  let coches = stock.lire("kit", []); const total = 4;
   const maj = (fete) => {
     const n = coches.length;
-    $("#kit-check .barre i").style.width = n / items.length * 100 + "%";
-    $("#kit-check .compte-c").textContent = t("kit_progres", { n, t: items.length });
-    $("#kit-pret").innerHTML = n === items.length ? `<div class="pret">${t("kit_pret")}</div>` : "";
-    if (fete && n === items.length) { confettis(70); vibre([10, 50, 10, 50, 30]); }
+    $("#kit-check .barre i").style.width = n / total * 100 + "%";
+    $("#kit-check .compte-c").textContent = t("kit_progres", { n, t: total });
+    $("#kit-pret").innerHTML = n === total ? `<div class="pret">${t("kit_pret")}</div>` : "";
+    if (fete && n === total) { confettis(70); vibre([10, 50, 10, 50, 30]); }
   };
-  setTimeout(() => maj(false), 300);
+  setTimeout(() => maj(false), 250);
   $$("#kit-check input").forEach((c) => c.addEventListener("change", () => {
     vibre(); coches = coches.filter((x) => x !== c.dataset.c); if (c.checked) coches.push(c.dataset.c);
     stock.ecrire("kit", coches); maj(c.checked);
   }));
+  $("#badge-nom").addEventListener("input", (e) => stock.ecrire("badge-nom", e.target.value));
   $("[data-kit-courrier]").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation();
     const f = formations[0]; ouvrirCourrier("form_prive", f ? { debut: iso(f.d), fin: iso(f.df), nbjours: String(nbJ(f)), orga: LIEU_FORMATION } : {}); });
-  const p = $("#kit-prochaine"); if (p) p.addEventListener("click", () => fermerPanneau(true));
+}
+function ouvrirKit() {
+  vibre();
+  ouvrirPanneau(t("kit_titre"), `<div class="lect-corps" style="padding-top:4px">
+    <div class="kp">
+      <div class="kp-tete"><div class="kp-logo"><img src="logo-ud92-couleur.png" alt="CFTC Union Départementale des Hauts-de-Seine"></div>
+        <div class="kp-titre"><small>Union Départementale CFTC des Hauts-de-Seine</small><b>${t("kit_titre")}</b><span>${t("kit_hors_ligne")}</span></div></div>
+      <div class="kp-onglets" id="kp-onglets">${KIT_ONGLETS.map(([k, c], i) => `<button data-n="${i}" style="--tc:${c}"><i>${i + 1}</i>${t(k)}</button>`).join("")}</div>
+      <div id="kp-zone"></div>
+      <div class="kp-pied">● ● ● ● ● ● ● ✈</div>
+    </div></div>`);
+  $$("#kp-onglets button").forEach((b) => b.addEventListener("click", () => { vibre(); afficherFicheKit(+b.dataset.n); }));
+  afficherFicheKit(0);
 }
 $$("[data-kit]").forEach((b) => b.addEventListener("click", ouvrirKit));
 
