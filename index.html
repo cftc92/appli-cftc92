@@ -621,6 +621,13 @@ nav button.on svg{animation:saut .55s var(--ressort)}
 .kit-adr p{font-size:14px;color:var(--muted);margin-top:6px}
 .kit-note{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--surface2)}
 .kit-note svg{width:18px;height:18px;color:var(--accent)}
+
+.carte-kit{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin:4px 0 14px;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,#FFE08A,#FBBB1D);color:#2A1D10;box-shadow:0 14px 28px -14px rgba(240,165,0,.7);position:relative;overflow:hidden}
+.carte-kit::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25);inset-inline-end:-30px;top:-50px}
+.carte-kit .sac{width:48px;height:48px;border-radius:16px;background:#fff;color:#C98F00;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.25);animation:secoue 4s 2s infinite}
+.carte-kit b{display:block;font-family:var(--titre);font-size:18px}
+.carte-kit span{display:block;font-size:13px;opacity:.8}
+.carte-kit .fl-rond{background:rgba(255,255,255,.6);color:#2A1D10;position:relative;z-index:1}
 </style>
 </head>
 <body class="sur-hero">
@@ -766,6 +773,7 @@ nav button.on svg{animation:saut .55s var(--ressort)}
   <div class="seg rv" id="seg-form"><span class="curseur"></span><button class="on" data-v="v-form" data-t="seg_formations"></button><button data-v="v-actus" data-t="seg_actus"></button></div>
 
   <div class="volet on" id="v-form">
+    <button class="carte-kit tap rv" data-kit><div class="sac"><svg class="i"><use href="#i-sac"/></svg></div><div><b data-t="kit_titre"></b><span data-t="kit_ligne_s"></span></div><span class="fl-rond"><svg class="i flip" style="width:18px;height:18px"><use href="#i-fl"/></svg></span></button>
     <div class="filtres" id="filtres-form"></div>
     <p class="source-form" id="source-form"></p>
     <div id="liste-form"></div>
@@ -777,7 +785,6 @@ nav button.on svg{animation:saut .55s var(--ressort)}
       <div><svg class="i"><use href="#i-horloge"/></svg><span data-th="info4"></span></div>
     </div>
     <div class="liste rv" style="margin-top:12px">
-      <button class="ligne tap" data-kit style="width:100%;text-align:start"><div class="ic g-jaune"><svg class="i"><use href="#i-sac"/></svg></div><div><b data-t="kit_titre"></b><small data-t="kit_ligne_s"></small></div><span class="fl"><svg class="i flip"><use href="#i-chev"/></svg></span></button>
       <button class="ligne tap" data-jeu style="width:100%;text-align:start"><div class="ic" style="background:linear-gradient(140deg,#8A5A2B,#3A2A1C)"><svg class="i"><use href="#i-cle"/></svg></div><div><b data-t="jeu_t"></b><small data-t="jeu_ligne"></small></div><span class="fl"><svg class="i flip"><use href="#i-chev"/></svg></span></button>
       <a class="ligne tap" href="https://www.cftc-idf.fr/nos-formations/" target="_blank" rel="noopener"><div class="ic g-bleu"><svg class="i"><use href="#i-ecole"/></svg></div><div><b data-t="autres_t"></b><small data-t="autres_s"></small></div><span class="fl"><svg class="i flip"><use href="#i-chev"/></svg></span></a>
     </div>
